@@ -13,7 +13,7 @@
    defaultVolume: 初期音量（0〜1）。仕様では 0.2（20%）。
    ============================================================ */
 window.SHIROHEBI_MUSIC_CONFIG = {
-  src: "",
+  src: "assets/theme-song.mp3",
   defaultVolume: 0.2,
-  title: "白蛇の巫女 公式テーマ曲"
+  title: "『八雲 ― いのちの祈り ―』"
 };
