@@ -91,6 +91,7 @@
       p.c = cfg.colors[Math.floor(Math.random() * cfg.colors.length)];
       return p;
     }
+    resize(); // 初期スポーンの前に必ずサイズを確定する（W/H=0のままだと全粒子が左上に集まる）
     for (var i = 0; i < count; i++) parts.push(spawn({}));
     function drawLeaf(p) {
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.globalAlpha = cfg.alpha;
@@ -146,7 +147,6 @@
       }
       raf = requestAnimationFrame(frame);
     }
-    resize();
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
