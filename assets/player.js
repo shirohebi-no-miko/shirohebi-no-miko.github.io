@@ -26,12 +26,25 @@
   var KEY_STATE = 'shirohebi-music-state';
   var KEY_VOL = 'shirohebi-music-volume';
 
+  function pageKind() {
+    return /story\.html$/.test(location.pathname) ? 'story' : 'main';
+  }
+  function volKey() { return KEY_VOL + '-' + pageKind(); }
   function savedVolume() {
     try {
-      var v = parseFloat(localStorage.getItem(KEY_VOL));
+      var v = parseFloat(localStorage.getItem(volKey()));
       if (isFinite(v) && v >= 0 && v <= 1) return v;
     } catch (e) { /* 保存不可の環境では既定値 */ }
+    if (cfg.pageVolumes && typeof cfg.pageVolumes[pageKind()] === 'number') return cfg.pageVolumes[pageKind()];
     return typeof cfg.defaultVolume === 'number' ? cfg.defaultVolume : 0.2;
+  }
+  function applyPageVolume() {
+    var audio = document.getElementById('music-audio');
+    var vol = document.getElementById('music-volume');
+    if (!audio || !vol) return;
+    var v = savedVolume();
+    audio.volume = v;
+    vol.value = String(v);
   }
   function savedState() {
     try { return localStorage.getItem(KEY_STATE) === 'on'; } catch (e) { return false; }
@@ -112,7 +125,7 @@
     });
     vol.addEventListener('input', function () {
       audio.volume = parseFloat(vol.value);
-      save(KEY_VOL, vol.value);
+      save(volKey(), vol.value);
     });
     audio.addEventListener('play', setLabel);
     audio.addEventListener('pause', setLabel);
@@ -120,4 +133,5 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
+  document.addEventListener('pjax:load', applyPageVolume);
 })();

@@ -15,5 +15,6 @@
 window.SHIROHEBI_MUSIC_CONFIG = {
   src: "assets/theme-song.mp3",
   defaultVolume: 0.2,
+  pageVolumes: { main: 0.15, story: 0.9 },
   title: "『八雲 ― いのちの祈り ―』"
 };
