@@ -128,6 +128,21 @@
       save(volKey(), vol.value);
     });
     audio.addEventListener('play', setLabel);
+    /* 自動再生: ブラウザに拒否された場合は、最初の操作で再生を開始する */
+    var rawState = null;
+    try { rawState = localStorage.getItem(KEY_STATE); } catch (e) { /* 保存不可の環境 */ }
+    if (cfg.src && cfg.autoplay && rawState !== 'off') {
+      var armStart = function () {
+        var start = function () {
+          ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, start, true); });
+          audio.play().then(function () { save(KEY_STATE, 'on'); setLabel(); }).catch(function () { /* 再生できなければ既定表示のまま */ });
+        };
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, start, true); });
+        label.textContent = (cfg.title || '公式テーマ曲') + '（タップで再生）';
+      };
+      var attempt = audio.play();
+      if (attempt && attempt.catch) attempt.catch(function () { armStart(); });
+    }
     audio.addEventListener('pause', setLabel);
   }
 
