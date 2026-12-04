@@ -134,10 +134,10 @@
     if (cfg.src && cfg.autoplay && rawState !== 'off') {
       var armStart = function () {
         var start = function () {
-          ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.removeEventListener(t, start, true); });
+          ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'].forEach(function (t) { document.removeEventListener(t, start, true); });
           audio.play().then(function () { save(KEY_STATE, 'on'); setLabel(); }).catch(function () { /* 再生できなければ既定表示のまま */ });
         };
-        ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, start, true); });
+        ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'].forEach(function (t) { document.addEventListener(t, start, true); });
         label.textContent = (cfg.title || '公式テーマ曲') + '（タップで再生）';
       };
       var attempt = audio.play();
