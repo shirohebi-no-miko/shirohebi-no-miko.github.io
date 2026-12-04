@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja" data-season="autumn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#110f0e"><title>種類のご紹介 | 白蛇の巫女</title><meta name="description" content="白蛇の巫女の種類別ページ。繁殖親個体・育成中個体・繁殖プロジェクト・血統絵巻をご紹介します。"><style>
+:root{color-scheme:dark;--glow1:#412420}html[data-season="spring"]{--glow1:#452a38}html[data-season="summer"]{--glow1:#22402c}html[data-season="autumn"]{--glow1:#412420}html[data-season="winter"]{--glow1:#2b3a52}*{box-sizing:border-box}body{margin:0;background:#110f0e;color:#f5efe4;font-family:"Noto Serif JP",serif;line-height:1.8;background-image:url('assets/bg-yakumo-four-seasons.webp'),radial-gradient(ellipse at 70% 0%,var(--glow1) 0%,transparent 50%);background-repeat:no-repeat,no-repeat;background-size:100% auto,auto;background-position:top center,0 0}a{color:#e9c68d}header{padding:18px 5%;border-bottom:1px solid #6d5238;display:flex;justify-content:space-between;gap:12px;align-items:center}header strong{font-size:19px}header a{text-decoration:none}main{max-width:1080px;margin:auto;padding:55px 18px 100px}.eyebrow{color:#b99a6b;letter-spacing:.25em;font:12px sans-serif}h1{font-size:clamp(28px,6vw,45px);font-weight:500;margin:12px 0}.catch{color:#e7c78c;font-size:16px;letter-spacing:.14em}.intro{color:#cfc3b5;max-width:700px}.submenu{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 8px}.submenu a{border:1px solid #8e7351;background:#211b18;color:#f6e7d1;padding:9px 17px;border-radius:30px;text-decoration:none;font-size:14px}.submenu a:hover{border-color:#d9b87b;color:#d9b87b}section.block{margin-top:52px}section.block h2{font-weight:500;color:#e7c78c;font-size:clamp(21px,4vw,28px);border-bottom:1px solid #65503a;padding-bottom:8px}section.block h3{font-weight:500;color:#e7c78c;font-size:19px;margin:28px 0 2px}.subblock{margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:20px}.card{border:1px solid #65503a;background:#1c1815;border-radius:12px;overflow:hidden}.photo{height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(130deg,#28201b,#3d3026);font-size:55px}.photo img{width:100%;height:100%;object-fit:cover}.body{padding:19px}.tag{font:12px sans-serif;color:#d9b87b;letter-spacing:.06em}.name{font-size:23px;margin:7px 0}.detail{font-size:14px;color:#d3c7b8;margin:5px 0}.muted{color:#ad9f8f;font-size:13px}.notice{border-left:3px solid #b78c4b;padding:13px 17px;background:#251e19;margin-top:20px;color:#d5c9b8;font-size:14px}.empty{color:#b9aa96}.card-link{display:block;color:inherit;text-decoration:none;height:100%}.card-link:hover,.card-link:focus-visible{outline:2px solid #d9b87b;outline-offset:2px}.biglink{display:inline-block;border:1px solid #b99455;padding:13px 24px;color:#f0d59b;text-decoration:none;letter-spacing:.12em;margin-top:16px}footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d;font-size:12px}#error{color:#e9bd9d}
+</style></head><body>
+<header><strong>白蛇の巫女 <small style="display:block;font:10px sans-serif;letter-spacing:.14em;color:#c3a67b">WHITE OPHIDIAN — SHRINE MAIDEN</small></strong><a href="index.html">← HOME</a></header>
+<main id="main">
+<div class="eyebrow" id="sp-en">SPECIES</div>
+<h1 id="sp-name">種類のご紹介</h1>
+<p class="catch" id="sp-catch"></p>
+<nav class="submenu" aria-label="この種類のメニュー">
+<a href="#sales">販売個体（登録後）</a>
+<a href="#parents">繁殖親個体</a>
+<a href="#growing">育成中個体</a>
+<a href="#project">繁殖プロジェクト</a>
+<a href="#pedigree">血統絵巻</a>
+</nav>
+<p id="error" role="alert"></p>
+
+<section class="block" id="sales">
+<h2>販売個体</h2>
+<div id="sales-body"></div>
+</section>
+
+<section class="block" id="parents">
+<h2>繁殖親個体</h2>
+<p class="muted">繁殖計画の中心となる親個体と、その候補・計画中の個体を、区分ごとに見出しを分けてご紹介します。</p>
+<div class="subblock" id="parents-confirmed-block">
+<h3>繁殖親</h3>
+<div class="grid" id="parents-grid"></div>
+</div>
+<div class="subblock" id="parents-candidate-block">
+<h3>繁殖親候補</h3>
+<div class="grid" id="candidate-grid"></div>
+</div>
+<div class="subblock" id="parents-plan-block">
+<h3>繁殖計画個体</h3>
+<div class="grid" id="plan-grid"></div>
+</div>
+<p id="parents-empty" class="empty" hidden>現在、この区分でご紹介できる個体はありません。</p>
+</section>
+
+<section class="block" id="growing">
+<h2>育成中個体</h2>
+<p class="muted">将来の繁殖に向けて育成中の個体です。</p>
+<div class="grid" id="growing-grid"></div>
+<p id="growing-empty" class="empty" hidden>現在、この区分でご紹介できる個体はありません。</p>
+</section>
+
+<section class="block" id="others-block" hidden>
+<h2>飼育中の個体</h2>
+<div class="grid" id="others-grid"></div>
+</section>
+
+<section class="block" id="project">
+<h2>繁殖プロジェクト</h2>
+<p class="intro" id="project-text"></p>
+<p class="muted">※ ここで紹介している内容は繁殖計画です。繁殖・産仔・販売を保証するものではありません。</p>
+</section>
+
+<section class="block" id="pedigree">
+<h2>血統絵巻</h2>
+<p class="intro">個体ごとのページでは、父母や子個体へのリンク（血統絵巻）をご覧いただけます。この種類の個体一覧から、各個体の血統情報をたどれます。</p>
+<a class="biglink" id="pedigree-link" href="animals.html">この種類の個体一覧（血統絵巻）を見る →</a>
+</section>
+
+<div class="notice">現在、第一種動物取扱業の登録準備中です。このページは個体と繁殖計画の紹介を目的としたもので、生体の販売・予約・注文は受け付けていません。</div>
+<script>
+'use strict';
+var MAIN4=['ボールパイソン','コロンビアレインボーボア','セイブシシバナヘビ','コーンスネーク'];
+var SPECIES_INFO={
+'ボールパイソン':{en:'BALL PYTHON',catch:'多彩な遺伝子が紡ぐ白蛇',project:'青い瞳を持つ白蛇「BEL（ブルーアイリューシスティック）」の系譜と、黒い瞳を持つ白蛇を目指す主力プロジェクト「BKEL（ブラックアイリューシスティック）」を中心に、白いパイドの作出を目指す「White Wedding」プロジェクトと、長く憧れてきたモルフ「Sunset」のラインを進めています。いずれも計画・準備の段階にあり、時間をかけて丁寧に積み上げていくプロジェクトです。'},
+'コロンビアレインボーボア':{en:'COLOMBIAN RAINBOW BOA',catch:'虹彩を纏う白蛇',project:'光を受けて虹色に輝くコロンビアレインボーボアで、リューシスティック（白化）の系統を目指すプロジェクトです。八雲と櫛名を中心に、長期的な計画として進めています。'},
+'セイブシシバナヘビ':{en:'WESTERN HOGNOSE',catch:'愛嬌あふれる小さな白蛇',project:'白い個体が魅力の「Snow」と「Yeti」のラインを中心に進めています。小さな体と愛嬌のある仕草で親しまれるセイブシシバナヘビの魅力を伝えるプロジェクトです。'},
+'コーンスネーク':{en:'CORN SNAKE',catch:'優美な姿を持つ白蛇',project:'白い個体「Whiteout（ホワイトアウト）」を中心としたラインを進めています。優美な姿と穏やかな性質で、初めての方にも親しみやすい種類です。'},
+'その他':{en:'OTHER COMPANIONS',catch:'当店で暮らす仲間たち',project:'姫子や寧々など、当店で暮らす仲間たちのご紹介が中心です。繁殖プロジェクトの対象外の個体も含まれます。'}
+};
+function el(tag,cls,value){var x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=String(value);return x}
+function photoFor(a){var photo=el('div','photo');if(a.photo && !/^([a-z]+:|\/\/)/i.test(a.photo) && !a.photo.includes('..') && !a.photo.startsWith('/')){var img=el('img');img.src=a.photo;img.alt=a.name+'の写真';img.loading='lazy';img.onerror=function(){photo.replaceChildren(el('span','','🐍'))};photo.append(img)}else photo.append(el('span','','🐍'));return photo}
+function cardFor(a){var card=el('article','card');var anchor=el('a','card-link');anchor.href='animals.html?id='+encodeURIComponent(a.id);anchor.setAttribute('aria-label',a.name+'の詳細を見る');var body=el('div','body');body.append(el('div','tag',a.status||'紹介個体'),el('h2','name',a.name),el('p','detail',a.species),el('p','detail',a.morph),el('p','muted','性別：'+(a.sex||'未確認')));if(a.note)body.append(el('p','muted',a.note));body.append(el('p','tag','個体情報を見る →'));anchor.append(photoFor(a),body);card.append(anchor);return card}
+function fill(gridId,emptyId,list){var grid=document.getElementById(gridId);grid.replaceChildren();list.forEach(function(a){grid.append(cardFor(a))});document.getElementById(emptyId).hidden=list.length>0}
+function fillSub(blockId,gridId,list){var block=document.getElementById(blockId);var grid=document.getElementById(gridId);grid.replaceChildren();list.forEach(function(a){grid.append(cardFor(a))});block.hidden=list.length===0}
+(function(){
+/* site-config.js は </main> の後で読み込まれるため、販売フラグの判定は
+   DOMContentLoaded 以降に行う。PJAX遷移時は readyState が loading で
+   ないため即時実行する（設定は window に残っている）。 */
+function start(){
+var params=new URLSearchParams(location.search);
+var sp=params.get('species')||'ボールパイソン';
+var info=SPECIES_INFO[sp];
+var salesBody=document.getElementById('sales-body');
+var cfg=window.SHIROHEBI_SITE_CONFIG||{salesEnabled:false};
+/* 販売セクション: 登録完了（salesEnabled=true）までは一覧・購入導線を一切出さず、予告文のみ表示する */
+if(!cfg.salesEnabled){
+  salesBody.append(el('p','intro','販売個体のご紹介は、第一種動物取扱業の登録完了後に公開予定です。現在は販売・予約・注文を受け付けていません。'));
+}
+if(!info){
+  document.getElementById('error').textContent='指定された種類のページはまだありません。個体一覧からご覧ください。';
+  document.getElementById('pedigree-link').href='animals.html';
+  return;
+}
+document.getElementById('sp-en').textContent=info.en;
+document.getElementById('sp-name').textContent=sp==='その他'?'その他の神使たち':sp;
+document.getElementById('sp-catch').textContent=info.catch;
+document.getElementById('project-text').textContent=info.project;
+document.getElementById('pedigree-link').href='animals.html?species='+encodeURIComponent(sp);
+document.title=(sp==='その他'?'その他の神使たち':sp)+' | 白蛇の巫女';
+function matches(a){return sp==='その他'?!MAIN4.includes(a.species):a.species===sp}
+fetch('data/animals.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('animals');return r.json()}).then(function(d){
+  var list=(d.animals||[]).filter(function(a){return a.public===true&&matches(a)});
+  /* 繁殖親欄は「繁殖親」「繁殖親候補」「繁殖計画個体」を見出しで区別する（アリス査読 2026-11-30 指摘） */
+  var parentsList=list.filter(function(a){return a.status==='繁殖親'});
+  var candidateList=list.filter(function(a){return a.status==='繁殖親候補'});
+  var planList=list.filter(function(a){return a.status==='繁殖計画'});
+  fillSub('parents-confirmed-block','parents-grid',parentsList);
+  fillSub('parents-candidate-block','candidate-grid',candidateList);
+  fillSub('parents-plan-block','plan-grid',planList);
+  document.getElementById('parents-empty').hidden=(parentsList.length+candidateList.length+planList.length)>0;
+  fill('growing-grid','growing-empty',list.filter(function(a){return a.status==='育成中'}));
+  var rest=list.filter(function(a){return a.status!=='繁殖親'&&a.status!=='繁殖親候補'&&a.status!=='繁殖計画'&&a.status!=='育成中'&&a.status!=='販売中'});
+  if(rest.length){document.getElementById('others-block').hidden=false;var g=document.getElementById('others-grid');rest.forEach(function(a){g.append(cardFor(a))})}
+  if(cfg.salesEnabled){
+    var sales=list.filter(function(a){return a.status==='販売中'});
+    if(sales.length){var g2=el('div','grid');sales.forEach(function(a){g2.append(cardFor(a))});salesBody.append(g2)}
+    else salesBody.append(el('p','empty','現在、この種類で販売中の個体はありません。'));
+  }
+}).catch(function(){document.getElementById('error').textContent='データを読み込めませんでした。再読み込みしてください。'});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+</main>
+<footer>© <span id="year"></span> 白蛇の巫女<p>所在地：千葉県千葉市美浜区</p><p>当サイトは神社とは関係のない個人ブリーダーのサイトです。掲載の風景や意匠はブランドの世界観を表すモチーフです。</p></footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/music-config.js"></script>
+<script src="assets/theme.js"></script>
+<script src="assets/chrome.js"></script>
+<script src="assets/player.js"></script>
+<script src="assets/pjax.js"></script>
+</body></html>
