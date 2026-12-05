@@ -123,8 +123,8 @@
         "evidence": null
       },
       "genotype_evidence": {
-        "status": "くが確認（2026-11-18）・遺伝学的検証資料未登録",
-        "source": "くが確認：100% het Ghost。het Clownは誤記として訂正"
+        "status": "くがなり確認（2026-11-18）・遺伝学的検証資料未登録",
+        "source": "くがなり確認：100% het Ghost。het Clownは誤記として訂正"
       },
       "public": true,
       "origin": "導入個体",
@@ -595,7 +595,7 @@
         "evidence": null
       },
       "genotype_evidence": {
-        "status": "くが確認の台帳表記・遺伝的検証未登録",
+        "status": "くがなり確認の台帳表記・遺伝的検証未登録",
         "source": null
       },
       "public": true,
