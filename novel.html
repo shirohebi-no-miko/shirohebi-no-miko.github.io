@@ -27,7 +27,7 @@ h1{font-size:clamp(25px,6vw,38px);font-weight:500;margin:12px 0 4px}
 .novel-text{font-size:var(--fs,19px);line-height:2.1;letter-spacing:.02em}
 .novel-text p{margin:0 0 1.1em;text-indent:1em}.novel-text .orn{text-indent:0}
 .novel-text .orn{text-align:center;color:#b99a6b;margin:1.6em 0}
-.novel-text.vertical{writing-mode:vertical-rl;height:72vh;overflow-x:auto;overflow-y:hidden;padding:6px 2px}
+.novel-text.vertical{writing-mode:vertical-rl;height:76vh;overflow-x:auto;overflow-y:hidden;padding:10px 4px}
 .chnav{display:flex;justify-content:space-between;gap:12px;margin-top:34px}
 .navbtn{border:1px solid #65503a;border-radius:999px;padding:8px 18px;text-decoration:none;color:#f0d59b;font-size:14px}
 .colophon{margin-top:80px;text-align:center;color:#b6a58d;font-size:13px;line-height:2.1}
@@ -46,7 +46,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <div class="note">この物語には、死や自ら命を捧げる場面の描写が含まれます。ご承知のうえでお読みください。</div>
 <button class="startbtn" id="start">読み始める</button><button class="resume" id="resume">前回の続きから読む</button>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#ch0">序章　歌う少女</a></li><li><a href="#ch1">第一章　名もなき巫女</a></li><li><a href="#ch2">第二章　神のお告げ</a></li><li><a href="#ch3">第三章　三途の川</a></li><li><a href="#ch4">第四章　生きよ</a></li><li><a href="#ch5">終章　歌い継ぐ声</a></li></ol></nav>
-<div class="tools"><span>文字の大きさ</span><button id="fs-small">小</button><button id="fs-mid">標準</button><button id="fs-big">大</button><button id="v-toggle">縦書き／横書き</button></div>
+<div class="tools"><span>文字の大きさ</span><button id="fs-small">小</button><button id="fs-mid">標準</button><button id="fs-big">大</button><button id="v-toggle">横書き／横書き</button></div>
 <div class="novel-text" id="novel-text">
 <section class="chapter" id="ch0">
 <h2>序章　歌う少女</h2>
@@ -816,17 +816,36 @@ audio.addEventListener('play',syncBtn);audio.addEventListener('pause',syncBtn);
 document.getElementById('bgm-vol').addEventListener('input',e=>{audio.volume=parseFloat(e.target.value);});
 document.getElementById('start').addEventListener('click',()=>{audio.play().catch(()=>{});document.getElementById('ch0').scrollIntoView({behavior:'smooth'});});
 const text=document.getElementById('novel-text');
-let fs=17;
+let fs=19;
 function setFs(v){fs=Math.min(23,Math.max(16,v));text.style.setProperty('--fs',fs+'px');localStorage.setItem('novel-fs-v2',fs);}
-document.getElementById('fs-small').addEventListener('click',()=>setFs(15));
-document.getElementById('fs-mid').addEventListener('click',()=>setFs(17));
-document.getElementById('fs-big').addEventListener('click',()=>setFs(20));
+document.getElementById('fs-small').addEventListener('click',()=>setFs(17));
+document.getElementById('fs-mid').addEventListener('click',()=>setFs(19));
+document.getElementById('fs-big').addEventListener('click',()=>setFs(22));
 const savedFs=parseInt(localStorage.getItem('novel-fs-v2')||'0');if(savedFs)setFs(savedFs);
-document.getElementById('v-toggle').addEventListener('click',()=>{text.classList.toggle('vertical');});
+const MODE_KEY='novel-mode-v1';
+const vBtn=document.getElementById('v-toggle');
+let currentChapter='ch0';
+function applyMode(mode,instant){
+  const vertical = mode!=='h';
+  text.classList.toggle('vertical',vertical);
+  vBtn.textContent = vertical ? '横書きで読む' : '縦書きで読む';
+  localStorage.setItem(MODE_KEY, vertical ? 'v' : 'h');
+  if(vertical){ requestAnimationFrame(()=>{ if(instant){ text.scrollLeft=0; } const el=document.getElementById(currentChapter); if(el && !instant){ el.scrollIntoView({inline:'start',block:'nearest'}); } }); }
+  else if(!instant){ const el=document.getElementById(currentChapter); if(el){ el.scrollIntoView({block:'start'}); } }
+}
+vBtn.addEventListener('click',()=>{ applyMode(text.classList.contains('vertical') ? 'h' : 'v', false); });
+applyMode(localStorage.getItem(MODE_KEY)==='h' ? 'h' : 'v', true);
+const chapObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)currentChapter=e.target.id;});},{rootMargin:'-30% 0px -55% 0px'});
+document.querySelectorAll('.chapter').forEach(c=>chapObs.observe(c));
 const KEY='novel-pos';
 let ticking=false;
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;setTimeout(()=>{localStorage.setItem(KEY,window.scrollY);ticking=false;},400);}});
+const VKEY='novel-pos-v';
+let vticking=false;
+text.addEventListener('scroll',()=>{if(!text.classList.contains('vertical')||vticking)return;vticking=true;setTimeout(()=>{localStorage.setItem(VKEY,text.scrollLeft);vticking=false;},400);});
 const savedPos=parseInt(localStorage.getItem(KEY)||'0');
-if(savedPos>600){const r=document.getElementById('resume');r.style.display='inline-block';r.addEventListener('click',()=>{window.scrollTo({top:savedPos,behavior:'smooth'});});}
+const savedVPos=parseInt(localStorage.getItem(VKEY)||'0');
+const r=document.getElementById('resume');
+if(text.classList.contains('vertical') ? Math.abs(savedVPos)>50 : savedPos>600){r.style.display='inline-block';r.addEventListener('click',()=>{if(text.classList.contains('vertical')){text.scrollTo({left:savedVPos,behavior:'smooth'});}else{window.scrollTo({top:savedPos,behavior:'smooth'});}});}
 </script>
 </body></html>
