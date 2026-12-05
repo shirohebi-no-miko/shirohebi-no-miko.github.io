@@ -25,6 +25,8 @@ h1{font-size:clamp(25px,6vw,38px);font-weight:500;margin:12px 0 4px}
 .door{margin:0 0 26px;border:1px solid #65503a;border-radius:12px;overflow:hidden}.door img{width:100%;display:block}.midfig{margin:30px 0;border:1px solid #65503a;border-radius:12px;overflow:hidden}.midfig img{width:100%;display:block}
 .chapter h2{font-weight:500;color:#e7c78c;font-size:clamp(20px,4.5vw,25px);border-bottom:1px solid #65503a;padding-bottom:8px;margin-bottom:26px}
 .novel-text{font-size:var(--fs,19px);line-height:2.1;letter-spacing:.02em}
+.titlepage{margin:0 0 8px}
+.novel-text.vertical .titlepage{height:100%;margin:0;padding-left:38px;border-left:1px solid #4d3d2d}
 .novel-text p{margin:0 0 1.1em;text-indent:1em}.novel-text .orn{text-indent:0}
 .novel-text .orn{text-align:center;color:#b99a6b;margin:1.6em 0}
 .novel-text.vertical{writing-mode:vertical-rl;height:76vh;overflow-x:auto;overflow-y:hidden;padding:10px 4px}
@@ -40,6 +42,8 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 </style></head><body id="top">
 <header><a href="index.html" data-no-pjax><strong>白蛇の巫女</strong></a><a class="home-link" href="index.html" data-no-pjax>← トップページへ</a></header>
 <main>
+<div class="novel-text" id="novel-text">
+<section class="titlepage" id="titlepage">
 <div class="eyebrow">NOVEL</div>
 <h1>『八雲 ― いのちの祈り ―』</h1>
 <p class="catch">名もなき巫女と、白蛇の物語 ― 短編小説</p>
@@ -48,7 +52,8 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <button class="startbtn" id="start">読み始める</button><button class="resume" id="resume">前回の続きから読む</button>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#ch0">序章　歌う少女</a></li><li><a href="#ch1">第一章　名もなき巫女</a></li><li><a href="#ch2">第二章　神のお告げ</a></li><li><a href="#ch3">第三章　三途の川</a></li><li><a href="#ch4">第四章　生きよ</a></li><li><a href="#ch5">終章　歌い継ぐ声</a></li></ol></nav>
 <div class="tools"><span>文字の大きさ</span><button id="fs-small">小</button><button id="fs-mid">標準</button><button id="fs-big">大</button><button id="v-toggle">横書き／横書き</button></div>
-<div class="novel-text" id="novel-text">
+</section>
+
 <section class="chapter" id="ch0">
 <h2>序章　歌う少女</h2>
 <figure class="door"><img src="assets/story-scene-1.webp" alt="伝説を歌う村の少女（イラスト）"></figure>
@@ -815,8 +820,22 @@ function syncBtn(){playBtn.textContent=audio.paused?'▶ BGM':'⏸ BGM';}
 playBtn.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{});}else{audio.pause();}syncBtn();});
 audio.addEventListener('play',syncBtn);audio.addEventListener('pause',syncBtn);
 document.getElementById('bgm-vol').addEventListener('input',e=>{audio.volume=parseFloat(e.target.value);});
-document.getElementById('start').addEventListener('click',()=>{audio.play().catch(()=>{});document.getElementById('ch0').scrollIntoView({behavior:'smooth'});});
+document.getElementById('start').addEventListener('click',()=>{audio.play().catch(()=>{});jumpTo(document.getElementById('ch0'));});
 const text=document.getElementById('novel-text');
+function jumpTo(el){
+  if(!el) return;
+  if(text.classList.contains('vertical')){
+    const c=text.getBoundingClientRect(); const targetRight=c.right-6;
+    const want=el.getBoundingClientRect().right-targetRight;
+    if(Math.abs(want)>2){
+      const before=text.scrollLeft;
+      text.scrollLeft=before+want;
+      const rest=Math.abs(el.getBoundingClientRect().right-targetRight);
+      if(rest>Math.abs(want)) text.scrollLeft=before-want;
+    }
+  } else { el.scrollIntoView({block:'start'}); }
+}
+
 let fs=19;
 function setFs(v){fs=Math.min(23,Math.max(16,v));text.style.setProperty('--fs',fs+'px');localStorage.setItem('novel-fs-v2',fs);}
 document.getElementById('fs-small').addEventListener('click',()=>setFs(17));
@@ -837,17 +856,18 @@ function applyMode(mode,instant){
   if(vertical){
     const alignStart=()=>{
       if(userTouchedText) return;
-      const el=document.getElementById(instant ? (localStorage.getItem('novel-ch-v2') || 'ch0') : currentChapter);
-      if(el){ const wy=window.scrollY; el.scrollIntoView({inline:'start',block:'nearest'}); window.scrollTo(0,wy); }
+      const el=document.getElementById(instant ? (localStorage.getItem('novel-ch-v2') || 'titlepage') : currentChapter);
+      if(el){ jumpTo(el); }
     };
     requestAnimationFrame(()=>{ requestAnimationFrame(alignStart); });
     window.addEventListener('load',alignStart);
     setTimeout(alignStart,700); setTimeout(alignStart,1800);
   }
-  else if(!instant){ const el=document.getElementById(currentChapter); if(el){ el.scrollIntoView({block:'start'}); } }
+  else if(!instant){ jumpTo(document.getElementById(currentChapter)); }
 }
 vBtn.addEventListener('click',()=>{ applyMode(text.classList.contains('vertical') ? 'h' : 'v', false); });
 applyMode(localStorage.getItem(MODE_KEY)==='h' ? 'h' : 'v', true);
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el){e.preventDefault();jumpTo(el);}});});
 const chapObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){currentChapter=e.target.id;localStorage.setItem('novel-ch-v2',currentChapter);}});},{rootMargin:'-30% 0px -55% 0px'});
 document.querySelectorAll('.chapter').forEach(c=>chapObs.observe(c));
 const KEY='novel-pos';
@@ -860,6 +880,6 @@ const savedPos=parseInt(localStorage.getItem(KEY)||'0');
 const savedVPos=parseInt(localStorage.getItem(VKEY)||'0');
 const r=document.getElementById('resume');
 const savedCh=localStorage.getItem('novel-ch-v2');
-if(text.classList.contains('vertical') ? (savedCh && savedCh!=='ch0') : savedPos>600){r.style.display='inline-block';r.addEventListener('click',()=>{if(text.classList.contains('vertical')){const el=document.getElementById(savedCh);if(el){el.scrollIntoView({inline:'start',block:'nearest',behavior:'smooth'});}}else{window.scrollTo({top:savedPos,behavior:'smooth'});}});}
+if(text.classList.contains('vertical') ? (savedCh && savedCh!=='ch0') : savedPos>600){r.style.display='inline-block';r.addEventListener('click',()=>{if(text.classList.contains('vertical')){const el=document.getElementById(savedCh);if(el){jumpTo(el);}}else{window.scrollTo({top:savedPos,behavior:'smooth'});}});}
 </script>
 </body></html>
