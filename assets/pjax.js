@@ -60,6 +60,12 @@
         var scripts = Array.prototype.slice.call(newMain.querySelectorAll('script'));
         scripts.forEach(function (s) { s.remove(); });
         curMain.replaceWith(newMain);
+        /* ヘッダーも移動先のものに差し替える。各ページでヘッダーの
+           構造が異なり（トップ=ナビ付きバー／下層=最小ヘッダー）、
+           CSSだけ差し替えると移動元のヘッダーが無様式で残るため。 */
+        var newHeader = doc.querySelector('body > header');
+        var curHeader = document.querySelector('body > header');
+        if (newHeader && curHeader) curHeader.replaceWith(document.importNode(newHeader, true));
         if (doc.title) document.title = doc.title;
         /* ページ固有CSSの差し替え: 移動先ドキュメントの <head> 内
            <style> / <link rel="stylesheet"> を現在の <head> と入れ替える。
