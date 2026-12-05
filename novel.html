@@ -825,6 +825,8 @@ const savedFs=parseInt(localStorage.getItem('novel-fs-v2')||'0');if(savedFs)setF
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 const MODE_KEY='novel-mode-v1';
 const vBtn=document.getElementById('v-toggle');
+let userTouchedText=false;
+['pointerdown','wheel','touchstart'].forEach(ev=>{ document.querySelector('.novel-text').addEventListener(ev,()=>{userTouchedText=true;},{passive:true}); });
 let currentChapter='ch0';
 function applyMode(mode,instant){
   const vertical = mode!=='h';
@@ -832,12 +834,16 @@ function applyMode(mode,instant){
   vBtn.textContent = vertical ? '横書きで読む' : '縦書きで読む';
   localStorage.setItem(MODE_KEY, vertical ? 'v' : 'h');
   if(vertical){
-    requestAnimationFrame(()=>{ requestAnimationFrame(()=>{
+    const alignStart=()=>{
+      if(userTouchedText) return;
       const savedV = parseInt(localStorage.getItem('novel-pos-v')||'0');
       if(instant && savedV){ text.scrollLeft = savedV; return; }
       const el=document.getElementById(instant ? 'ch0' : currentChapter);
       if(el){ el.scrollIntoView({inline:'start',block:'nearest'}); }
-    });});
+    };
+    requestAnimationFrame(()=>{ requestAnimationFrame(alignStart); });
+    window.addEventListener('load',alignStart);
+    setTimeout(alignStart,700); setTimeout(alignStart,1800);
   }
   else if(!instant){ const el=document.getElementById(currentChapter); if(el){ el.scrollIntoView({block:'start'}); } }
 }
