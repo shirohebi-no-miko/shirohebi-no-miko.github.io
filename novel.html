@@ -24,7 +24,7 @@ h1{font-size:clamp(25px,6vw,38px);font-weight:500;margin:12px 0 4px}
 .chapter{margin-top:58px}
 .door{margin:0 0 26px;border:1px solid #65503a;border-radius:12px;overflow:hidden}.door img{width:100%;display:block}.midfig{margin:30px 0;border:1px solid #65503a;border-radius:12px;overflow:hidden}.midfig img{width:100%;display:block}
 .chapter h2{font-weight:500;color:#e7c78c;font-size:clamp(20px,4.5vw,25px);border-bottom:1px solid #65503a;padding-bottom:8px;margin-bottom:26px}
-.novel-text{font-size:var(--fs,17px);line-height:2.1;letter-spacing:.02em}
+.novel-text{font-size:var(--fs,19px);line-height:2.1;letter-spacing:.02em}
 .novel-text p{margin:0 0 1.1em;text-indent:1em}.novel-text .orn{text-indent:0}
 .novel-text .orn{text-align:center;color:#b99a6b;margin:1.6em 0}
 .novel-text.vertical{writing-mode:vertical-rl;height:72vh;overflow-x:auto;overflow-y:hidden;padding:6px 2px}
@@ -42,7 +42,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <div class="eyebrow">NOVEL</div>
 <h1>『八雲 ― いのちの祈り ―』</h1>
 <p class="catch">名もなき巫女と、白蛇の物語 ― 短編小説</p>
-<p class="credits">原案・総指揮：くが<br>主筆：アリス<br>監修・編集：シャルロット</p>
+<p class="credits">原案・総指揮：Kuganari<br>主筆：Alice<br>監修・編集：Charlotte</p>
 <div class="note">この物語には、死や自ら命を捧げる場面の描写が含まれます。ご承知のうえでお読みください。</div>
 <button class="startbtn" id="start">読み始める</button><button class="resume" id="resume">前回の続きから読む</button>
 <nav class="toc"><h2>目次</h2><ol><li><a href="#ch0">序章　歌う少女</a></li><li><a href="#ch1">第一章　名もなき巫女</a></li><li><a href="#ch2">第二章　神のお告げ</a></li><li><a href="#ch3">第三章　三途の川</a></li><li><a href="#ch4">第四章　生きよ</a></li><li><a href="#ch5">終章　歌い継ぐ声</a></li></ol></nav>
@@ -817,11 +817,11 @@ document.getElementById('bgm-vol').addEventListener('input',e=>{audio.volume=par
 document.getElementById('start').addEventListener('click',()=>{audio.play().catch(()=>{});document.getElementById('ch0').scrollIntoView({behavior:'smooth'});});
 const text=document.getElementById('novel-text');
 let fs=17;
-function setFs(v){fs=Math.min(21,Math.max(14,v));text.style.setProperty('--fs',fs+'px');localStorage.setItem('novel-fs',fs);}
+function setFs(v){fs=Math.min(23,Math.max(16,v));text.style.setProperty('--fs',fs+'px');localStorage.setItem('novel-fs-v2',fs);}
 document.getElementById('fs-small').addEventListener('click',()=>setFs(15));
 document.getElementById('fs-mid').addEventListener('click',()=>setFs(17));
 document.getElementById('fs-big').addEventListener('click',()=>setFs(20));
-const savedFs=parseInt(localStorage.getItem('novel-fs')||'0');if(savedFs)setFs(savedFs);
+const savedFs=parseInt(localStorage.getItem('novel-fs-v2')||'0');if(savedFs)setFs(savedFs);
 document.getElementById('v-toggle').addEventListener('click',()=>{text.classList.toggle('vertical');});
 const KEY='novel-pos';
 let ticking=false;
