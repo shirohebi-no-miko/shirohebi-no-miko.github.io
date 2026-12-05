@@ -13,7 +13,7 @@ function el(tag,cls,value){const x=document.createElement(tag);if(cls)x.classNam
 function link(id,label){const a=el('a','',label);a.href='animals.html?id='+encodeURIComponent(id);return a}
 function byId(id){return animals.find(a=>a.id===id)}
 function publicParent(id){return id?byId(id):null}
-function photoFor(a){const photo=el('div','photo');if(a.photo && !/^([a-z]+:|\/\/)/i.test(a.photo) && !a.photo.includes('..') && !a.photo.startsWith('/')){const img=el('img');img.src=a.photo;img.alt=a.name+'の写真';img.loading='lazy';img.onerror=()=>photo.replaceChildren(el('span','','🐍'));photo.append(img)}else photo.append(el('span','','🐍'));return photo}
+function photoFor(a){const photo=el('div','photo');if(a.photo && !/^([a-z]+:|\/\/)/i.test(a.photo) && !a.photo.includes('..') && !a.photo.startsWith('/')){const img=el('img');img.src=a.photo;img.alt=a.name+'の写真';img.loading='lazy';img.onerror=()=>photo.replaceChildren(Object.assign(el('img'),{src:'assets/photo-coming-soon.webp',alt:'写真は準備中です'}));photo.append(img)}else photo.append(Object.assign(el('img'),{src:'assets/photo-coming-soon.webp',alt:'写真は準備中です'}));return photo}
 function render(filter='all'){
  grid.replaceChildren();const MAIN4=['ボールパイソン','コロンビアレインボーボア','セイブシシバナヘビ','コーンスネーク'];const shown=animals.filter(a=>filter==='all'||a.species===filter||(filter==='__others'&&!MAIN4.includes(a.species))||(filter==='__sales'&&a.status==='販売中'));
  document.getElementById('count').textContent=`${shown.length} 個体を表示`;
