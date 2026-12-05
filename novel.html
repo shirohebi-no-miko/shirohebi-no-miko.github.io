@@ -28,6 +28,7 @@ h1{font-size:clamp(25px,6vw,38px);font-weight:500;margin:12px 0 4px}
 .novel-text p{margin:0 0 1.1em;text-indent:1em}.novel-text .orn{text-indent:0}
 .novel-text .orn{text-align:center;color:#b99a6b;margin:1.6em 0}
 .novel-text.vertical{writing-mode:vertical-rl;height:76vh;overflow-x:auto;overflow-y:hidden;padding:10px 4px}
+@media(max-width:760px){.novel-text.vertical{height:84vh}}
 .chnav{display:flex;justify-content:space-between;gap:12px;margin-top:34px}
 .navbtn{border:1px solid #65503a;border-radius:999px;padding:8px 18px;text-decoration:none;color:#f0d59b;font-size:14px}
 .colophon{margin-top:80px;text-align:center;color:#b6a58d;font-size:13px;line-height:2.1}
@@ -836,10 +837,8 @@ function applyMode(mode,instant){
   if(vertical){
     const alignStart=()=>{
       if(userTouchedText) return;
-      const savedV = parseInt(localStorage.getItem('novel-pos-v')||'0');
-      if(instant && savedV){ text.scrollLeft = savedV; return; }
-      const el=document.getElementById(instant ? 'ch0' : currentChapter);
-      if(el){ el.scrollIntoView({inline:'start',block:'nearest'}); }
+      const el=document.getElementById(instant ? (localStorage.getItem('novel-ch-v2') || 'ch0') : currentChapter);
+      if(el){ const wy=window.scrollY; el.scrollIntoView({inline:'start',block:'nearest'}); window.scrollTo(0,wy); }
     };
     requestAnimationFrame(()=>{ requestAnimationFrame(alignStart); });
     window.addEventListener('load',alignStart);
@@ -849,7 +848,7 @@ function applyMode(mode,instant){
 }
 vBtn.addEventListener('click',()=>{ applyMode(text.classList.contains('vertical') ? 'h' : 'v', false); });
 applyMode(localStorage.getItem(MODE_KEY)==='h' ? 'h' : 'v', true);
-const chapObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)currentChapter=e.target.id;});},{rootMargin:'-30% 0px -55% 0px'});
+const chapObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){currentChapter=e.target.id;localStorage.setItem('novel-ch-v2',currentChapter);}});},{rootMargin:'-30% 0px -55% 0px'});
 document.querySelectorAll('.chapter').forEach(c=>chapObs.observe(c));
 const KEY='novel-pos';
 let ticking=false;
@@ -860,6 +859,7 @@ text.addEventListener('scroll',()=>{if(!text.classList.contains('vertical')||vti
 const savedPos=parseInt(localStorage.getItem(KEY)||'0');
 const savedVPos=parseInt(localStorage.getItem(VKEY)||'0');
 const r=document.getElementById('resume');
-if(text.classList.contains('vertical') ? Math.abs(savedVPos)>50 : savedPos>600){r.style.display='inline-block';r.addEventListener('click',()=>{if(text.classList.contains('vertical')){text.scrollTo({left:savedVPos,behavior:'smooth'});}else{window.scrollTo({top:savedPos,behavior:'smooth'});}});}
+const savedCh=localStorage.getItem('novel-ch-v2');
+if(text.classList.contains('vertical') ? (savedCh && savedCh!=='ch0') : savedPos>600){r.style.display='inline-block';r.addEventListener('click',()=>{if(text.classList.contains('vertical')){const el=document.getElementById(savedCh);if(el){el.scrollIntoView({inline:'start',block:'nearest',behavior:'smooth'});}}else{window.scrollTo({top:savedPos,behavior:'smooth'});}});}
 </script>
 </body></html>
