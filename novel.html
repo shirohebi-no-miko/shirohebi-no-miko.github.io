@@ -804,7 +804,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>そして、いつしか人々は、その巫女をこう呼ぶようになりました。</p>
 <p>白蛇の巫女、と。</p>
 <p>了</p>
-<nav class="chnav"><a class="navbtn" href="#ch4">← 前の章へ</a><a class="navbtn" href="#top">表紙へ戻る</a></nav>
+<nav class="chnav"><a class="navbtn" href="#ch4">← 前の章へ</a><a class="navbtn" href="#titlepage">表紙へ戻る</a></nav>
 </section>
 </div>
 <div class="colophon">『八雲 ― いのちの祈り ―』短編版（全六章）<br>白蛇の巫女の創作神話です。<br>白き神の使いに、想いを込めて。</div>
@@ -825,13 +825,16 @@ const text=document.getElementById('novel-text');
 function jumpTo(el){
   if(!el) return;
   if(text.classList.contains('vertical')){
-    const c=text.getBoundingClientRect(); const targetRight=c.right-6;
-    const want=el.getBoundingClientRect().right-targetRight;
-    if(Math.abs(want)>2){
-      const before=text.scrollLeft;
-      text.scrollLeft=before+want;
-      const rest=Math.abs(el.getBoundingClientRect().right-targetRight);
-      if(rest>Math.abs(want)) text.scrollLeft=before-want;
+    const targetRight=text.getBoundingClientRect().right-6;
+    const dist=()=>Math.abs(el.getBoundingClientRect().right-targetRight);
+    if(dist()>2){
+      const before=text.scrollLeft; const want=el.getBoundingClientRect().right-targetRight;
+      const prevBehavior=text.style.scrollBehavior; text.style.scrollBehavior='auto';
+      text.scrollLeft=before+want; const dPlus=dist();
+      text.scrollLeft=before-want; const dMinus=dist();
+      text.scrollLeft=(dPlus<=dMinus)?before+want:before-want;
+      if(dist()>dPlus && dist()>dMinus) text.scrollLeft=before;
+      text.style.scrollBehavior=prevBehavior;
     }
   } else { el.scrollIntoView({block:'start'}); }
 }
@@ -856,7 +859,7 @@ function applyMode(mode,instant){
   if(vertical){
     const alignStart=()=>{
       if(userTouchedText) return;
-      const el=document.getElementById(instant ? (localStorage.getItem('novel-ch-v2') || 'titlepage') : currentChapter);
+      const el=document.getElementById(instant ? ('titlepage') : currentChapter);
       if(el){ jumpTo(el); }
     };
     requestAnimationFrame(()=>{ requestAnimationFrame(alignStart); });
