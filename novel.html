@@ -77,6 +77,8 @@ h1{font-size:clamp(25px,6vw,38px);font-weight:500;margin:12px 0 4px}
 #narr-stop{position:fixed;right:16px;bottom:64px;z-index:60;display:none;min-height:48px;padding:12px 22px;border:1px solid #b99455;border-radius:999px;background:#2a211af2;color:#f0d59b;box-shadow:0 4px 16px #0009;cursor:pointer;font-family:inherit;font-size:15px;white-space:nowrap}
 #narr-stop.show{display:block}
 #narr-stop:hover{background:#3a2d21f2}
+/* 朗読UI一時非表示（2026-12-07 ユーザー指示）。再開時はこの1行を削除する。音声ファイルと朗読コードは残置。 */
+.narr,#narr-stop{display:none!important}
 footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d;font-size:12px;margin-bottom:44px}
 footer img,.footer img{width:min(320px,80%)!important;max-width:80%!important;height:auto;display:block;margin:0 auto 15px}</style></head><body id="top">
 <header><a href="index.html" data-no-pjax><strong>白蛇の巫女</strong></a><a class="home-link" href="index.html" data-no-pjax>← トップページへ</a></header>
