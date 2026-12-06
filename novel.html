@@ -44,6 +44,23 @@ h1{font-size:clamp(25px,6vw,38px);font-weight:500;margin:12px 0 4px}
 .chnav{display:flex;justify-content:space-between;gap:12px;margin-top:34px}
 .navbtn{border:1px solid #65503a;border-radius:999px;padding:8px 18px;text-decoration:none;color:#f0d59b;font-size:14px}
 .colophon{margin-top:80px;text-align:center;color:#b6a58d;font-size:13px;line-height:2.1}
+.owari{text-indent:0!important;color:#e7c78c;letter-spacing:.3em}
+.finale-page{margin-top:58px}
+.finale-visual{margin:0 0 26px;border:1px solid #65503a;border-radius:12px;overflow:hidden}
+.finale-visual img{width:100%;display:block}
+.finale-catch{text-align:center;color:#e7c78c;font-size:clamp(18px,4.5vw,23px);letter-spacing:.12em;text-indent:0!important}
+.novel-text.vertical .finale-page{height:100%;margin:0;padding:26px 10px 26px 38px}
+.novel-text.vertical .finale-visual{height:100%;margin:0}
+.novel-text.vertical .finale-visual img{height:100%;width:auto}
+.novel-text.vertical .finale-catch{margin:0 0 0 18px;line-height:1.5}
+.afterword{margin-top:64px;border-top:1px solid #4d3d2d;padding-top:40px}
+.afterword .thanks{text-align:center;color:#e8dcc4;line-height:2.1}
+.afterword h2{font-weight:500;color:#e7c78c;font-size:20px;margin-top:48px}
+.guide-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.guide-links a{border:1px solid #b99455;border-radius:999px;padding:11px 22px;color:#f0d59b;text-decoration:none;letter-spacing:.08em}
+.quiet-links{margin-top:30px;font-size:13px}
+.quiet-links a{color:#b99a6b}
+.novel-text.vertical .titlepage .note,.novel-text.vertical .titlepage .toc{padding-top:4px}
 #bgmbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px;background:#171310f2;border-top:1px solid #65503a;font-size:13px;color:#d8cbb6}
 #bgmbar button{border:1px solid #65503a;background:#241d17;color:#f0d59b;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:13px;white-space:nowrap}
 #bgmbar input[type=range]{width:110px;accent-color:#b99455}
@@ -187,6 +204,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>言い返すことはできませんでした。</p>
 <p>村人たちの苦しみを、少女も知っていたからです。</p>
 <p>そして、ある日。</p>
+<figure class="midfig"><img src="assets/story-scene-2.webp" alt="燃える村を背景に祈る巫女（イラスト）"></figure>
 <p>戦の火は、とうとうこの小さな村にも及びました。</p>
 <p>神社は荒らされ、本殿は焼かれました。</p>
 <p>幾つもの社が打ち壊され、御神体も、その多くが持ち去られました。</p>
@@ -295,6 +313,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>「誰かが、あなたのことを想っているということですから」</p>
 <p>白蛇は巫女の指先に、小さな舌を伸ばしました。</p>
 <p>巫女はもう一度、空を見上げました。</p>
+<figure class="midfig"><img src="assets/story-naming.webp" alt="幾重にも重なる雲に願い、白蛇に名を与える巫女（イラスト）"></figure>
 <p>「……八雲」</p>
 <p>その言葉を、そっと口にしました。</p>
 <p>「八雲。あなたの名前です」</p>
@@ -360,6 +379,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>「だからこそですよ。いつまでも巫女様一人に、世話になってばかりではいけませんからな」</p>
 <p>村人たちは笑いました。</p>
 <p>立派な本殿を建てるには、まだ何もかもが足りませんでした。それでも、出来ることから始めようと、皆が集まったのでした。</p>
+<figure class="midfig"><img src="assets/story-village.webp" alt="村の人々と交流する巫女（イラスト）"></figure>
 <p>焼けた木材を取り除く者。石を運ぶ者。幼い子供たちまで、小さな手で落ち葉を拾っておりました。</p>
 <p>かつて父と母が守っていた場所に、再び人々の声が響いておりました。</p>
 <p>巫女はその光景を眺めながら、何度も目元を拭いました。</p>
@@ -434,6 +454,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>そこには、巫女が生きてきた日々が綴られておりました。</p>
 <p>書き終えた手記に、名前はありませんでした。</p>
 <p class="orn">＊</p>
+<figure class="midfig"><img src="assets/story-departure.webp" alt="雲を仰ぎ、社を旅立つ巫女（イラスト）"></figure>
 <p>その夜、村は静まり返っておりました。</p>
 <p>巫女は社の裏手にある泉へと向かいました。</p>
 <p>古くからそこにある、何の変哲もない、小さな泉でした。</p>
@@ -491,6 +512,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>遠くに岸が見えました。</p>
 <p>けれども、どれほど進んでも、その岸は近づいてまいりませんでした。</p>
 <p>人柱となった者は、彼岸へ渡ることができないのです。</p>
+<figure class="midfig"><img src="assets/story-sinking.webp" alt="川に沈んでいく巫女（イラスト）"></figure>
 <p>巫女の魂は、静かに川の中へと沈み始めました。</p>
 <p>遠い岸が、次第に見えなくなってゆきました。</p>
 <p>もう一度、父と母に会えるのでしょうか。</p>
@@ -506,6 +528,8 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>もう、自分が水を替えてあげることも、その名を呼んであげることもできません。</p>
 <p>「八雲……」</p>
 <p>それは、巫女が自ら名を与えた、大切な命の名前でした。</p>
+<figure class="midfig"><img src="assets/story-scene-6.webp" alt="水の中で巫女に寄り添う白蛇（イラスト）"></figure>
+
 <p class="orn">＊</p>
 <p>ここで、誰も知らなかったことをお話しいたしましょう。</p>
 <p>かつて、森の奥の小さな社には、一柱の土地神がおりました。</p>
@@ -621,6 +645,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>どれほどの時が過ぎたのでしょう。</p>
 <p>薄明かりの中に、一人の巫女がおりました。</p>
 <p>その長い髪は、もはや黒くはありませんでした。</p>
+<figure class="midfig"><img src="assets/story-mirror.webp" alt="水鏡に映る白い髪を見て涙する八雲（イラスト）"></figure>
 <p>月の光を束ねたような、美しい白銀の髪。</p>
 <p>ゆっくりと開かれた瞳は、あの白蛇と同じ、深く澄んだ青色をしておりました。</p>
 <p>それは、白蛇の魂が宿った証でした。</p>
@@ -709,6 +734,7 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>そして、この世の八百万の神々が、忘れられることなくありますように。</p>
 <p>誰からも祈られることを求めず。</p>
 <p>誰かに、その祈りを知られることもなく。</p>
+<figure class="midfig"><img src="assets/story-eternal.webp" alt="平和な村を見守り、祈り続ける八雲（イラスト）"></figure>
 <p>八雲は、祈り続けました。</p>
 <p>姿は変わりました。</p>
 <p>呼ばれる名前も変わりました。</p>
@@ -808,16 +834,28 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 <p>ただ、この世に生きる命の幸せを願って。</p>
 <p>彼女が生まれたときに与えられた名前は、長い年月の中で失われました。</p>
 <p>けれども、彼女が生きた証は、今も人々の歌の中に残されております。</p>
+<figure class="midfig"><img src="assets/story-closing.webp" alt="平和な村の参道で、人々を見守る八雲（イラスト）"></figure>
 <p>その歌の中で、彼女は今も村の人々と共にあります。</p>
 <p>誰も、その姿を見ることはできません。</p>
 <p>それでも、人々は彼女を忘れませんでした。</p>
 <p>そして、いつしか人々は、その巫女をこう呼ぶようになりました。</p>
 <p>白蛇の巫女、と。</p>
-<p>了</p>
-<nav class="chnav"><a class="navbtn" href="#ch4">← 前の章へ</a><a class="navbtn" href="#titlepage">表紙へ戻る</a></nav>
+<p class="owari">おわり</p>
+<nav class="chnav"><a class="navbtn" href="#ch4">← 前の章へ</a><a class="navbtn" href="#finale">メインビジュアルへ</a></nav>
+</section>
+<section class="finale-page" id="finale">
+<figure class="finale-visual"><img src="assets/gallery-main-visual.webp" alt="四季の風景の中で白蛇を抱く八雲（メインビジュアル）"></figure>
+<p class="finale-catch">白き神の使いに、想いを込めて。</p>
 </section>
 </div>
 <div class="colophon">『八雲 ― いのちの祈り ―』短編版（全六章）<br>白蛇の巫女の創作神話です。<br>白き神の使いに、想いを込めて。</div>
+<section class="afterword">
+<p class="thanks">最後までお読みいただき、ありがとうございました。<br>八雲の物語が、あなたの心に小さな灯りを残せたなら幸いです。</p>
+<h2>長編版のご案内</h2>
+<p>この短編版は、起源神話の核を全六章で描いた物語です。長編版では、巫女と村の人々、八雲との日々まで深く掘り下げ、短編では描ききれなかった心情や祈りの行く末を厚く描く一冊を、書籍と電子書籍で予定しております。現在は制作準備中です。</p>
+<div class="guide-links"><a href="book.html">長編版の紹介ページへ</a><a href="story.html">メインテーマを聴く</a></div>
+<p class="quiet-links"><a href="#titlepage">題ページへ戻る</a>　<a href="index.html">トップページへ</a></p>
+</section>
 </main>
 <div id="bgmbar"><button id="bgm-play">▶ BGM</button><span class="t">テーマソング（インストゥルメンタル）</span><input type="range" id="bgm-vol" min="0" max="0.5" step="0.01" value="0.15"><span>音量</span></div>
 <audio id="bgm" src="assets/theme-instrumental.mp3" loop preload="none"></audio>
