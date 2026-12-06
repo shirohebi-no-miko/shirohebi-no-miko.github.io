@@ -870,17 +870,18 @@ footer{text-align:center;border-top:1px solid #4d3d2d;padding:25px;color:#b6a58d
 </section>
 </main>
 <div id="bgmbar"><button id="bgm-play">▶ BGM</button><span class="t">テーマソング（インストゥルメンタル）</span><input type="range" id="bgm-vol" min="0" max="0.5" step="0.01" value="0.15"><span>音量</span></div>
-<audio id="bgm" src="assets/theme-instrumental.mp3" loop preload="none"></audio>
+<audio id="bgm" src="assets/theme-instrumental.mp3" loop preload="metadata"></audio>
 <footer>© 白蛇の巫女</footer>
 <script>
 const audio=document.getElementById('bgm');
 audio.volume=0.15;
 const playBtn=document.getElementById('bgm-play');
 function syncBtn(){playBtn.textContent=audio.paused?'▶ BGM':'⏸ BGM';}
-playBtn.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{});}else{audio.pause();}syncBtn();});
+function playBgm(){const p=audio.play();if(p)p.catch(()=>{audio.load();audio.play().catch(()=>{});});}
+playBtn.addEventListener('click',()=>{if(audio.paused){playBgm();}else{audio.pause();}syncBtn();});
 audio.addEventListener('play',syncBtn);audio.addEventListener('pause',syncBtn);
 document.getElementById('bgm-vol').addEventListener('input',e=>{audio.volume=parseFloat(e.target.value);});
-document.getElementById('start').addEventListener('click',()=>{audio.play().catch(()=>{});jumpTo(document.getElementById('ch0'));});
+document.getElementById('start').addEventListener('click',()=>{playBgm();jumpTo(document.getElementById('ch0'));});
 const text=document.getElementById('novel-text');
 function jumpTo(el){
   if(!el) return;
@@ -947,7 +948,7 @@ if(text.classList.contains('vertical') ? (savedCh && savedCh!=='ch0') : savedPos
 
 // Narration players (one shared audio element; pauses BGM while narrating)
 const narrAudio=new Audio(); narrAudio.preload='none';
-let narrCurrent=null;
+let narrCurrent=null;let bgmWasPlaying=false;
 function fmtTime(sec){if(!isFinite(sec)||sec<0)sec=0;const m=Math.floor(sec/60);const ss=Math.floor(sec%60);return m+':'+String(ss).padStart(2,'0');}
 function narrSync(){
   document.querySelectorAll('.narr').forEach(box=>{
@@ -965,11 +966,10 @@ document.querySelectorAll('.narr').forEach(box=>{
   const seek=box.querySelector('.narr-seek');
   btn.addEventListener('click',()=>{
     if(narrCurrent===box&&narrAudio.src){
-      if(narrAudio.paused){audio.pause();narrAudio.play().catch(()=>{});}else{narrAudio.pause();}
+      if(narrAudio.paused){narrAudio.play().catch(()=>{});}else{narrAudio.pause();}
     }else{
       narrCurrent=box;
       narrAudio.src=btn.dataset.src;
-      audio.pause();
       narrAudio.play().catch(()=>{});
     }
     narrSync();
@@ -982,8 +982,35 @@ document.querySelectorAll('.narr').forEach(box=>{
 });
 narrAudio.addEventListener('timeupdate',narrSync);
 narrAudio.addEventListener('loadedmetadata',narrSync);
-narrAudio.addEventListener('play',()=>{audio.pause();narrSync();});
-narrAudio.addEventListener('pause',narrSync);
-narrAudio.addEventListener('ended',()=>{if(narrCurrent){narrCurrent.querySelector('.narr-seek').value=0;}narrSync();});
+narrAudio.addEventListener('play',()=>{audio.volume=Math.min(parseFloat(document.getElementById('bgm-vol').value),0.06);playBgm();narrSync();});
+narrAudio.addEventListener('pause',()=>{audio.volume=parseFloat(document.getElementById('bgm-vol').value);narrSync();});
+narrAudio.addEventListener('ended',()=>{if(narrCurrent){narrCurrent.querySelector('.narr-seek').value=0;}narrSync();audio.volume=parseFloat(document.getElementById('bgm-vol').value);});
+
+// Auto-scroll following narration progress within the current chapter
+let autoScrollRAF=null;
+function narrChapterEl(){return narrCurrent?document.getElementById(narrCurrent.dataset.narr):null;}
+function autoScrollStep(){
+  autoScrollRAF=null;
+  if(narrAudio.paused||!narrCurrent||!isFinite(narrAudio.duration)||narrAudio.duration<=0)return;
+  const ch=narrChapterEl(); if(!ch)return;
+  const prog=Math.min(1,Math.max(0,narrAudio.currentTime/narrAudio.duration));
+  if(text.classList.contains('vertical')){
+    const cr=text.getBoundingClientRect(), r=ch.getBoundingClientRect();
+    // content coordinates: right edge of chapter = start, left edge = end
+    const startRight=(r.right-cr.left)+text.scrollLeft;
+    const endLeft=(r.left-cr.left)+text.scrollLeft;
+    const targetRight=startRight+(endLeft-startRight)*prog;
+    const desired=targetRight-cr.width*0.72;
+    const diff=desired-text.scrollLeft;
+    if(Math.abs(diff)>1)text.scrollLeft+=diff*0.08;
+  }else{
+    const top=ch.getBoundingClientRect().top+window.scrollY;
+    const target=top+ch.offsetHeight*prog-window.innerHeight*0.35;
+    const diff=target-window.scrollY;
+    if(Math.abs(diff)>1)window.scrollTo(0,window.scrollY+diff*0.08);
+  }
+  autoScrollRAF=requestAnimationFrame(autoScrollStep);
+}
+narrAudio.addEventListener('play',()=>{if(!autoScrollRAF)autoScrollRAF=requestAnimationFrame(autoScrollStep);});
 </script>
 </body></html>
