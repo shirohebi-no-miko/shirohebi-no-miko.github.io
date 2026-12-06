@@ -66,7 +66,7 @@
 
     var label = document.createElement('span');
     label.id = 'music-label';
-    label.style.cssText = 'font-size:11px;letter-spacing:.08em;color:#e8dcc4;white-space:nowrap';
+    label.style.cssText = 'font-size:13px;letter-spacing:.08em;color:#e8dcc4;white-space:nowrap';
 
     var vol = document.createElement('input');
     vol.type = 'range'; vol.min = '0'; vol.max = '1'; vol.step = '0.05';
