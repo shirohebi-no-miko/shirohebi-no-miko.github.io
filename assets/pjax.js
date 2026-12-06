@@ -11,8 +11,9 @@
      <link rel="stylesheet">）です。各ページのCSSは
      <head> にあるため、<main> だけ差し替えると移動先の
      スタイルが適用されません（アリス査読 2026-11-30 指摘）。
-   - ヘッダー・フッター・音楽プレイヤー（<body> 直下）は
-     対象外のため、<audio> の再生は継続する。
+   - ヘッダー・フッターも移動先のものに差し替える。
+     音楽プレイヤー（<body> 直下）は対象外のため、
+     <audio> の再生は継続する。
    - 季節（data-season）は取得したHTMLの固定値では
      上書きせず、実行中の設定（theme.js の判定結果）を
      維持します。
@@ -66,6 +67,15 @@
         var newHeader = doc.querySelector('body > header');
         var curHeader = document.querySelector('body > header');
         if (newHeader && curHeader) curHeader.replaceWith(document.importNode(newHeader, true));
+        /* フッターも同様に差し替える。トップのフッターにはロゴ画像が
+           あり、その大きさ指定はトップ固有CSSにしかないため、
+           差し替えないと下層ページでロゴが原寸表示され、
+           ページ幅を押し広げてレイアウトが崩れる。 */
+        var newFooter = doc.querySelector('body > footer');
+        var curFooter = document.querySelector('body > footer');
+        if (newFooter && curFooter) curFooter.replaceWith(document.importNode(newFooter, true));
+        var yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
         if (doc.title) document.title = doc.title;
         /* ページ固有CSSの差し替え: 移動先ドキュメントの <head> 内
            <style> / <link rel="stylesheet"> を現在の <head> と入れ替える。
