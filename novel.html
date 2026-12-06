@@ -991,7 +991,8 @@ let autoScrollRAF=null;
 function narrChapterEl(){return narrCurrent?document.getElementById(narrCurrent.dataset.narr):null;}
 function autoScrollStep(){
   autoScrollRAF=null;
-  if(narrAudio.paused||!narrCurrent||!isFinite(narrAudio.duration)||narrAudio.duration<=0)return;
+  if(narrAudio.paused||!narrCurrent)return;
+  if(!isFinite(narrAudio.duration)||narrAudio.duration<=0){autoScrollRAF=requestAnimationFrame(autoScrollStep);return;}
   const ch=narrChapterEl(); if(!ch)return;
   const prog=Math.min(1,Math.max(0,narrAudio.currentTime/narrAudio.duration));
   if(text.classList.contains('vertical')){
