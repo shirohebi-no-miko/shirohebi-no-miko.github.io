@@ -60,7 +60,7 @@ footer img,.footer img{width:min(320px,80%)!important;max-width:80%!important;he
 <section class="block" id="pedigree">
 <h2>血統絵巻</h2>
 <p class="intro">個体ごとのページでは、父母や子個体へのリンク（血統絵巻）をご覧いただけます。<br>この種類の個体一覧から、各個体の血統情報をたどれます。</p>
-<a class="biglink" id="pedigree-link" href="animals.html">この種類の個体一覧（血統絵巻）を見る →</a>
+<a class="biglink" id="pedigree-link" href="animals.html?v=20261207b">この種類の個体一覧（血統絵巻）を見る →</a>
 </section>
 
 <div class="notice">現在、第一種動物取扱業の登録準備中です。<br>このページは個体と繁殖計画の紹介を目的としたもので、生体の販売・予約・注文は受け付けていません。</div>
@@ -76,7 +76,7 @@ var SPECIES_INFO={
 };
 function el(tag,cls,value){var x=document.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=String(value);return x}
 function photoFor(a){var photo=el('div','photo');if(a.photo && !/^([a-z]+:|\/\/)/i.test(a.photo) && !a.photo.includes('..') && !a.photo.startsWith('/')){var img=el('img');img.src=a.photo;img.alt=a.name+'の写真';img.loading='lazy';img.onerror=function(){photo.replaceChildren(Object.assign(el('img'),{src:'assets/photo-coming-soon.webp',alt:'写真は準備中です'}))};photo.append(img)}else photo.append(Object.assign(el('img'),{src:'assets/photo-coming-soon.webp',alt:'写真は準備中です'}));return photo}
-function cardFor(a){var card=el('article','card');var anchor=el('a','card-link');anchor.href='animals.html?id='+encodeURIComponent(a.id);anchor.setAttribute('aria-label',a.name+'の詳細を見る');var body=el('div','body');body.append(el('div','tag',a.status||'紹介個体'),el('h2','name',a.name),el('p','detail',a.species),el('p','detail',a.morph),el('p','muted','性別：'+(a.sex||'未確認')));if(a.note)body.append(el('p','muted',a.note));body.append(el('p','tag','個体情報を見る →'));anchor.append(photoFor(a),body);card.append(anchor);return card}
+function cardFor(a){var card=el('article','card');var anchor=el('a','card-link');anchor.href='animals.html?v=20261207b&id='+encodeURIComponent(a.id);anchor.setAttribute('aria-label',a.name+'の詳細を見る');var body=el('div','body');body.append(el('div','tag',a.status||'紹介個体'),el('h2','name',a.name),el('p','detail',a.species),el('p','detail',a.morph),el('p','muted','性別：'+(a.sex||'未確認')));if(a.note)body.append(el('p','muted',a.note));body.append(el('p','tag','個体情報を見る →'));anchor.append(photoFor(a),body);card.append(anchor);return card}
 function fill(gridId,emptyId,list){var grid=document.getElementById(gridId);grid.replaceChildren();list.forEach(function(a){grid.append(cardFor(a))});document.getElementById(emptyId).hidden=list.length>0}
 function fillSub(blockId,gridId,list){var block=document.getElementById(blockId);var grid=document.getElementById(gridId);grid.replaceChildren();list.forEach(function(a){grid.append(cardFor(a))});block.hidden=list.length===0}
 (function(){
@@ -95,14 +95,14 @@ if(!cfg.salesEnabled){
 }
 if(!info){
   document.getElementById('error').textContent='指定された種類のページはまだありません。個体一覧からご覧ください。';
-  document.getElementById('pedigree-link').href='animals.html';
+  document.getElementById('pedigree-link').href='animals.html?v=20261207b';
   return;
 }
 document.getElementById('sp-en').textContent=info.en;
 document.getElementById('sp-name').textContent=sp==='その他'?'その他の神使たち':sp;
 document.getElementById('sp-catch').textContent=info.catch;
 document.getElementById('project-text').textContent=info.project;
-document.getElementById('pedigree-link').href='animals.html?species='+encodeURIComponent(sp);
+document.getElementById('pedigree-link').href='animals.html?v=20261207b&species='+encodeURIComponent(sp);
 document.title=(sp==='その他'?'その他の神使たち':sp)+' | 白蛇の巫女';
 function matches(a){return sp==='その他'?!MAIN4.includes(a.species):a.species===sp}
 fetch('data/animals.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('animals');return r.json()}).then(function(d){
