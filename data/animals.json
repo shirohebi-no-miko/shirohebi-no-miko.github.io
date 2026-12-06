@@ -3,6 +3,62 @@
   "updated": "2026-12-04",
   "animals": [
     {
+      "name": "八雲（やくも）",
+      "species": "コロンビアレインボーボア",
+      "morph": "Leucistic（リューシスティック）",
+      "sex": "♂",
+      "status": "繁殖計画",
+      "photo": "",
+      "note": "",
+      "id": "CRB-001",
+      "display_number": null,
+      "father_id": null,
+      "mother_id": null,
+      "parentage": {
+        "status": "情報なし",
+        "evidence": null
+      },
+      "genotype_evidence": {
+        "status": "未検証",
+        "source": "販売時表記・既存台帳記載（個別の根拠資料未登録）"
+      },
+      "public": true,
+      "origin": "導入個体",
+      "clutch_id": null,
+      "listing_category": "繁殖ライン",
+      "name_origin": "素戔嗚尊が詠んだ歌「八雲立つ 出雲八重垣」の「八雲」（重なり合う雲）から。",
+      "gijinka": {
+        "src": "assets/character-yakumo.webp",
+        "caption": "キャラクター「八雲」。この白蛇がモチーフです。"
+      }
+    },
+    {
+      "name": "櫛名（くしな）",
+      "species": "コロンビアレインボーボア",
+      "morph": "ダブルヘテロ（het Leucistic／het T- Albino）",
+      "sex": "♀",
+      "status": "繁殖計画",
+      "photo": "",
+      "note": "",
+      "id": "CRB-002",
+      "display_number": null,
+      "father_id": null,
+      "mother_id": null,
+      "parentage": {
+        "status": "情報なし",
+        "evidence": null
+      },
+      "genotype_evidence": {
+        "status": "販売時表記・遺伝学的検証資料未登録",
+        "source": "原表記：W het（販売時表記）。ダブルヘテロの詳細は要販売者照合"
+      },
+      "public": true,
+      "origin": "導入個体",
+      "clutch_id": null,
+      "listing_category": "繁殖ライン",
+      "name_origin": "「櫛名田比売」から。八岐大蛇から素戔嗚尊に救われた女神です。"
+    },
+    {
       "name": "宇迦（うか）",
       "species": "ボールパイソン",
       "morph": "Pastel Lesser 100% het Clown",
@@ -391,62 +447,6 @@
       "clutch_id": null,
       "listing_category": "繁殖ライン",
       "name_origin": "神事に供える常緑樹「サカキ」から。"
-    },
-    {
-      "name": "八雲（やくも）",
-      "species": "コロンビアレインボーボア",
-      "morph": "Leucistic（リューシスティック）",
-      "sex": "♂",
-      "status": "繁殖計画",
-      "photo": "",
-      "note": "",
-      "id": "CRB-001",
-      "display_number": null,
-      "father_id": null,
-      "mother_id": null,
-      "parentage": {
-        "status": "情報なし",
-        "evidence": null
-      },
-      "genotype_evidence": {
-        "status": "未検証",
-        "source": "販売時表記・既存台帳記載（個別の根拠資料未登録）"
-      },
-      "public": true,
-      "origin": "導入個体",
-      "clutch_id": null,
-      "listing_category": "繁殖ライン",
-      "name_origin": "素戔嗚尊が詠んだ歌「八雲立つ 出雲八重垣」の「八雲」（重なり合う雲）から。",
-      "gijinka": {
-        "src": "assets/character-yakumo.webp",
-        "caption": "キャラクター「八雲」。この白蛇がモチーフです。"
-      }
-    },
-    {
-      "name": "櫛名（くしな）",
-      "species": "コロンビアレインボーボア",
-      "morph": "ダブルヘテロ（het Leucistic／het T- Albino）",
-      "sex": "♀",
-      "status": "繁殖計画",
-      "photo": "",
-      "note": "",
-      "id": "CRB-002",
-      "display_number": null,
-      "father_id": null,
-      "mother_id": null,
-      "parentage": {
-        "status": "情報なし",
-        "evidence": null
-      },
-      "genotype_evidence": {
-        "status": "販売時表記・遺伝学的検証資料未登録",
-        "source": "原表記：W het（販売時表記）。ダブルヘテロの詳細は要販売者照合"
-      },
-      "public": true,
-      "origin": "導入個体",
-      "clutch_id": null,
-      "listing_category": "繁殖ライン",
-      "name_origin": "「櫛名田比売」から。八岐大蛇から素戔嗚尊に救われた女神です。"
     },
     {
       "name": "小梅（こうめ）",
