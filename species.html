@@ -66,7 +66,7 @@
 <div class="notice">現在、第一種動物取扱業の登録準備中です。<br>このページは個体と繁殖計画の紹介を目的としたもので、生体の販売・予約・注文は受け付けていません。</div>
 <script>
 'use strict';
-var MAIN4=['ボールパイソン','コロンビアレインボーボア','セイブシシバナヘビ','コーンスネーク'];
+var MAIN4=['コロンビアレインボーボア','ボールパイソン','セイブシシバナヘビ','コーンスネーク'];
 var SPECIES_INFO={
 'ボールパイソン':{en:'BALL PYTHON',catch:'多彩な遺伝子が紡ぐ白蛇',project:'青い瞳を持つ白蛇「BEL（ブルーアイリューシスティック）」の系譜と、黒い瞳を持つ白蛇を目指す主力プロジェクト「BKEL（ブラックアイリューシスティック）」を中心に、白いパイドの作出を目指す「White Wedding」プロジェクトと、長く憧れてきたモルフ「Sunset」のラインを進めています。いずれも計画・準備の段階にあり、時間をかけて丁寧に積み上げていくプロジェクトです。'},
 'コロンビアレインボーボア':{en:'COLOMBIAN RAINBOW BOA',catch:'虹彩を纏う白蛇',project:'光を受けて虹色に輝くコロンビアレインボーボアで、リューシスティック（白化）の系統を目指すプロジェクトです。八雲と櫛名を中心に、長期的な計画として進めています。'},
@@ -85,7 +85,7 @@ function fillSub(blockId,gridId,list){var block=document.getElementById(blockId)
    ないため即時実行する（設定は window に残っている）。 */
 function start(){
 var params=new URLSearchParams(location.search);
-var sp=params.get('species')||'ボールパイソン';
+var sp=params.get('species')||'コロンビアレインボーボア';
 var info=SPECIES_INFO[sp];
 var salesBody=document.getElementById('sales-body');
 var cfg=window.SHIROHEBI_SITE_CONFIG||{salesEnabled:false};
