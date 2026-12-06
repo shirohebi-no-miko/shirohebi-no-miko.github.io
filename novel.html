@@ -986,29 +986,38 @@ narrAudio.addEventListener('play',()=>{audio.volume=Math.min(parseFloat(document
 narrAudio.addEventListener('pause',()=>{audio.volume=parseFloat(document.getElementById('bgm-vol').value);narrSync();});
 narrAudio.addEventListener('ended',()=>{if(narrCurrent){narrCurrent.querySelector('.narr-seek').value=0;}narrSync();audio.volume=parseFloat(document.getElementById('bgm-vol').value);});
 
-// Auto-scroll following narration progress within the current chapter
-let autoScrollRAF=null;
-function narrChapterEl(){return narrCurrent?document.getElementById(narrCurrent.dataset.narr):null;}
+// Auto-scroll following narration, synced to paragraphs by character-count timing
+let autoScrollRAF=null;let narrParas=null;let narrParasFor=null;
+function buildNarrParas(){
+  const ch=narrCurrent?document.getElementById(narrCurrent.dataset.narr):null;
+  if(!ch){narrParas=null;return;}
+  const ps=[...ch.querySelectorAll('p')].filter(p=>p.textContent.trim()&&p.textContent.trim()!=='＊');
+  let acc=0;const items=ps.map(p=>{const w=Math.max(1,p.textContent.trim().length);const it={el:p,start:acc,w};acc+=w;return it;});
+  items.forEach(it=>{it.f0=it.start/acc;it.f1=(it.start+it.w)/acc;});
+  narrParas=items;narrParasFor=narrCurrent;
+}
 function autoScrollStep(){
   autoScrollRAF=null;
   if(narrAudio.paused||!narrCurrent)return;
   if(!isFinite(narrAudio.duration)||narrAudio.duration<=0){autoScrollRAF=requestAnimationFrame(autoScrollStep);return;}
-  const ch=narrChapterEl(); if(!ch)return;
+  if(narrParasFor!==narrCurrent||!narrParas)buildNarrParas();
+  if(!narrParas||!narrParas.length)return;
   const prog=Math.min(1,Math.max(0,narrAudio.currentTime/narrAudio.duration));
+  let idx=narrParas.findIndex(it=>prog<it.f1); if(idx<0)idx=narrParas.length-1;
+  const cur=narrParas[idx], nxt=narrParas[Math.min(idx+1,narrParas.length-1)];
+  const intra=cur.f1>cur.f0?Math.min(1,Math.max(0,(prog-cur.f0)/(cur.f1-cur.f0))):0;
   if(text.classList.contains('vertical')){
-    const cr=text.getBoundingClientRect(), r=ch.getBoundingClientRect();
-    // content coordinates: right edge of chapter = start, left edge = end
-    const startRight=(r.right-cr.left)+text.scrollLeft;
-    const endLeft=(r.left-cr.left)+text.scrollLeft;
-    const targetRight=startRight+(endLeft-startRight)*prog;
-    const desired=targetRight-cr.width*0.72;
+    const cr=text.getBoundingClientRect();
+    const rightOf=el=>(el.getBoundingClientRect().right-cr.left)+text.scrollLeft;
+    const targetRight=rightOf(cur.el)+(rightOf(nxt.el)-rightOf(cur.el))*intra;
+    const desired=targetRight-cr.width*0.78;
     const diff=desired-text.scrollLeft;
-    if(Math.abs(diff)>1)text.scrollLeft+=diff*0.08;
+    if(Math.abs(diff)>0.5)text.scrollLeft+=diff*0.06;
   }else{
-    const top=ch.getBoundingClientRect().top+window.scrollY;
-    const target=top+ch.offsetHeight*prog-window.innerHeight*0.35;
+    const topOf=el=>el.getBoundingClientRect().top+window.scrollY;
+    const target=topOf(cur.el)+(topOf(nxt.el)-topOf(cur.el))*intra-window.innerHeight*0.3;
     const diff=target-window.scrollY;
-    if(Math.abs(diff)>1)window.scrollTo(0,window.scrollY+diff*0.08);
+    if(Math.abs(diff)>0.5)window.scrollTo(0,window.scrollY+diff*0.06);
   }
   autoScrollRAF=requestAnimationFrame(autoScrollStep);
 }
