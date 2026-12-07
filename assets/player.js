@@ -19,6 +19,9 @@
    - 音源の読み込みに失敗した場合は、ラベルに
      「楽曲を読み込めませんでした」と表示して利用者へ
      案内します（アリス査読 2026-11-30 指摘）。
+   - ページ内の動画（MV）が再生されたら楽曲を一時停止し、
+     動画の停止・終了で、流れていた場合だけ再開します
+     （詳細は末尾の「音の重なり防止」の節を参照）。
    ============================================================ */
 (function () {
   'use strict';
@@ -115,6 +118,15 @@
     btn.addEventListener('click', function () {
       if (!cfg.src) { label.textContent = '楽曲準備中'; return; }
       if (loadFailed) { label.textContent = '楽曲を読み込めませんでした'; return; }
+      if (mvHold) {
+        /* MV再生のために楽曲を自動で止めている最中の操作は、
+           利用者が「楽曲は止めたまま」を選んだものとして扱います。
+           この場合、MVが終わっても楽曲は自動再開しません。 */
+        mvHold = false;
+        save(KEY_STATE, 'off');
+        setLabel();
+        return;
+      }
       if (audio.paused) {
         audio.play().then(function () { save(KEY_STATE, 'on'); setLabel(); }).catch(function () {
           if (audio.error) onLoadError(); else setLabel();
@@ -145,6 +157,57 @@
     }
     audio.addEventListener('pause', setLabel);
   }
+
+  /* ============================================================
+     MV（<video>）再生時の、楽曲との音の重なり防止
+     ------------------------------------------------------------
+     - 動画の再生が始まったとき、楽曲が流れていれば一時停止します。
+     - 動画が止まる／終わったら、動画の開始時点で楽曲が流れていた
+       場合だけ再開します。楽曲が止まっていた場合は止めたままです。
+     - 動画の再生中に利用者がプレイヤー本体を操作したら、その操作を
+       最終決定とし、自動再開はしません（上の mvHold 解除を参照）。
+     - play / pause / ended はバブルしないため、document へ
+       キャプチャ段階で登録します。これにより、PJAX で <main> が
+       差し替わって動画要素が後から現れても拾えます。
+     ============================================================ */
+  var mvHold = false;
+
+  function musicAudio() { return document.getElementById('music-audio'); }
+
+  function resumeAfterVideo() {
+    if (!mvHold) return;
+    mvHold = false;
+    var audio = musicAudio();
+    if (audio && audio.paused && cfg.src) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { /* 再開できなければ止めたままにします */ });
+    }
+  }
+
+  document.addEventListener('play', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'VIDEO') return;
+    var audio = musicAudio();
+    if (!audio) return;
+    if (!audio.paused) { audio.pause(); mvHold = true; }
+  }, true);
+  document.addEventListener('pause', function (e) {
+    if (e.target && e.target.tagName === 'VIDEO') resumeAfterVideo();
+  }, true);
+  document.addEventListener('ended', function (e) {
+    if (e.target && e.target.tagName === 'VIDEO') resumeAfterVideo();
+  }, true);
+  /* PJAX で動画のあるページから離れると、再生中の動画要素が
+     取り除かれて pause が届かないことがあります。遷移直後に
+     「動画は流れていないのに楽曲だけ止まったまま」を解消します。 */
+  document.addEventListener('pjax:load', function () {
+    if (!mvHold) return;
+    var vids = document.querySelectorAll('video');
+    for (var i = 0; i < vids.length; i++) {
+      if (!vids[i].paused && !vids[i].ended) return; /* まだ動画が流れています */
+    }
+    resumeAfterVideo();
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
