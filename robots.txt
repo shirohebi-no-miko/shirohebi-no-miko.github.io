@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shirohebi-no-miko.github.io/sitemap.xml
