@@ -1,0 +1,15 @@
+name: mv-rename
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f assets/mv-v14-web-720p.mp4 assets/mv-yakumo-inochi-no-inori.mp4
+          git commit -m "MV v14をmv-yakumo-inochi-no-inori.mp4に置換"
+          git push origin HEAD:main
