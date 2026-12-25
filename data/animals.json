@@ -82,7 +82,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "食物・穀物の神「宇迦之御魂神」から。伏見稲荷大社の主祭神です。"
+   "name_origin": "食物・穀物の神「宇迦之御魂神」から。伏見稲荷大社の主祭神です。",
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "瀬織（せおり）",
@@ -108,7 +109,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "大祓の祓戸神「瀬織津比売」から。川の瀬の穢れを押し流す、浄化の女神です。"
+   "name_origin": "大祓の祓戸神「瀬織津比売」から。川の瀬の穢れを押し流す、浄化の女神です。",
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "迦具土（かぐつち）",
@@ -134,7 +136,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "火の神「迦具土神」から。"
+   "name_origin": "火の神「迦具土神」から。",
+   "line": "その他・研究中"
   },
   {
    "name": "火乃（ひの）",
@@ -160,7 +163,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "「火之迦具土神」の「火之」から。迦具土と一柱の神名を分け合うペアの名前です。"
+   "name_origin": "「火之迦具土神」の「火之」から。迦具土と一柱の神名を分け合うペアの名前です。",
+   "line": "ブラックアイリューシ（BKEL）"
   },
   {
    "name": "菊理（くくり）",
@@ -186,7 +190,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "「菊理媛神」から。黄泉比良坂で伊邪那岐と伊邪那美の間を取り持った女神です。"
+   "name_origin": "「菊理媛神」から。黄泉比良坂で伊邪那岐と伊邪那美の間を取り持った女神です。",
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "天照（あまてらす）",
@@ -212,7 +217,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "太陽の女神「天照大御神」から。"
+   "name_origin": "太陽の女神「天照大御神」から。",
+   "line": "サンセット"
   },
   {
    "name": "伊邪那岐（いざなぎ）",
@@ -238,7 +244,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "国生み・神生みの父神「伊邪那岐神」から。"
+   "name_origin": "国生み・神生みの父神「伊邪那岐神」から。",
+   "line": "グレイル"
   },
   {
    "name": "伊邪那美（いざなみ）",
@@ -264,7 +271,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "国生み・神生みの母神「伊邪那美神」から。"
+   "name_origin": "国生み・神生みの母神「伊邪那美神」から。",
+   "line": "グレイル"
   },
   {
    "name": "邇邇芸（ににぎ）",
@@ -290,7 +298,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "「邇邇芸命」から。天照大御神の孫で、天孫降臨によって地上に降り立った神です。"
+   "name_origin": "「邇邇芸命」から。天照大御神の孫で、天孫降臨によって地上に降り立った神です。",
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "市杵（いちき）",
@@ -316,7 +325,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "宗像三女神の一柱「市杵島姫命」から。白蛇と縁の深い女神です。"
+   "name_origin": "宗像三女神の一柱「市杵島姫命」から。白蛇と縁の深い女神です。",
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "火明（ほあかり）",
@@ -342,7 +352,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "火と光の神「火明命」から。"
+   "name_origin": "火と光の神「火明命」から。",
+   "line": "ブラックアイリューシ（BKEL）"
   },
   {
    "name": "磐長（いわなが）",
@@ -368,7 +379,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "「磐長姫命」から。「磐のように永く」を体現する長寿の女神です。"
+   "name_origin": "「磐長姫命」から。「磐のように永く」を体現する長寿の女神です。",
+   "line": "ブラックアイリューシ（BKEL）"
   },
   {
    "name": "少彦名（すくなひこな）",
@@ -394,7 +406,8 @@
    "origin": "導入個体",
    "clutch_id": null,
    "listing_category": "繁殖ライン",
-   "name_origin": "「少彦名命」から。小さな体で大国主神とともに国造りをした神です。"
+   "name_origin": "「少彦名命」から。小さな体で大国主神とともに国造りをした神です。",
+   "line": "ブラックアイリューシ（BKEL）"
   },
   {
    "name": "撫子（なでしこ）",
@@ -629,7 +642,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "多紀理（たきり）",
@@ -656,7 +670,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "デザートゴーストパイボールド"
   },
   {
    "name": "大国主（おおくにぬし）",
@@ -683,7 +698,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "デザートゴーストパイボールド"
   },
   {
    "name": "玉依（たまより）",
@@ -710,7 +726,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "下照（したてる）",
@@ -737,7 +754,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "サンセット"
   },
   {
    "name": "天宇受売（あめのうずめ）",
@@ -764,7 +782,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "サンセット"
   },
   {
    "name": "弥都波（みつは）",
@@ -791,7 +810,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "棚機（たなばた）",
@@ -818,7 +838,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "須佐之男（すさのお）",
@@ -845,7 +866,8 @@
    "clutch_id": null,
    "listing_category": "繁殖ライン",
    "name_origin": "",
-   "gijinka": null
+   "gijinka": null,
+   "line": "ブルーアイリューシ（BEL）"
   },
   {
    "name": "八重（やえ）",
