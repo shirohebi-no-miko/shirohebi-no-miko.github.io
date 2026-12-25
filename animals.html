@@ -17,7 +17,12 @@ function photoFor(a){const photo=el('div','photo');if(a.photo && !/^([a-z]+:|\/\
 function render(filter='all'){
  grid.replaceChildren();const MAIN4=['ボールパイソン','コロンビアレインボーボア','セイブシシバナヘビ','コーンスネーク'];const shown=animals.filter(a=>filter==='all'||a.species===filter||(filter==='__others'&&!MAIN4.includes(a.species))||(filter==='__sales'&&a.status==='販売中'));
  const countEl=document.getElementById('count');countEl.hidden=false;countEl.textContent=`${shown.length} 個体を表示`;
- shown.forEach(a=>{const card=el('article','card'),anchor=link(a.id,'');anchor.className='card-link';anchor.setAttribute('aria-label',a.name+'の詳細を見る');const body=el('div','body');body.append(el('div','tag',a.status||'繁殖個体'),el('h2','name',a.name),el('p','detail',a.species),el('p','detail',a.morph),el('p','muted','性別：'+(a.sex||'未確認')));if(a.listing_category==='ロマン枠')body.append(el('p','pill','ロマン枠・繁殖計画外'));if(a.note)body.append(el('p','muted',a.note));body.append(el('p','tag','個体情報を見る →'));anchor.append(photoFor(a),body);card.append(anchor);grid.append(card)})
+ const LINE_ORDER=['ブルーアイリューシ（BEL）','ブラックアイリューシ（BKEL）','サンセット','グレイル','デザートゴーストパイボールド','その他・研究中'];
+ const LINE_DESC={'ブルーアイリューシ（BEL）':'青い瞳と純白の身体を併せ持つボールパイソン。モハベ、レッサー、バター、ルッソなどの組み合わせから、さまざまな白の表現を追求します。','ブラックアイリューシ（BKEL）':'黒い瞳と純白の身体。ファイアのスーパー体から生まれる白を追求します。','サンセット':'夕焼けのような発色を目指す劣性モルフのラインです。','グレイル':'ラベンダーアルビノとクラウン。二つの劣性遺伝子が織りなす表現を目指します。','デザートゴーストパイボールド':'デザートゴーストとパイボールドを組み合わせたラインです。','その他・研究中':'遺伝子型の確認を進めている個体です。'};
+ let list=shown;
+ if(filter==='ボールパイソン'){list=[...shown].sort((x,y)=>LINE_ORDER.indexOf(x.line||'その他・研究中')-LINE_ORDER.indexOf(y.line||'その他・研究中'))}
+ let lastLine='';
+ list.forEach(a=>{if(filter==='ボールパイソン'&&a.line&&a.line!==lastLine){lastLine=a.line;const h=el('div','line-head');h.style.cssText='grid-column:1/-1;margin-top:28px';h.append(el('h2','name',a.line),el('p','muted',LINE_DESC[a.line]||''));grid.append(h)}const card=el('article','card'),anchor=link(a.id,'');anchor.className='card-link';anchor.setAttribute('aria-label',a.name+'の詳細を見る');const body=el('div','body');body.append(el('div','tag',a.status||'繁殖個体'),el('h2','name',a.name),el('p','detail',a.species),el('p','detail',a.morph),el('p','muted','性別：'+(a.sex||'未確認')));if(a.listing_category==='ロマン枠')body.append(el('p','pill','ロマン枠・繁殖計画外'));if(a.note)body.append(el('p','muted',a.note));body.append(el('p','tag','個体情報を見る →'));anchor.append(photoFor(a),body);card.append(anchor);grid.append(card)})
 }
 function evidenceText(obj){if(!obj)return '資料未登録';const s=[obj.status,obj.source||obj.evidence].filter(v=>typeof v==='string'&&v.trim());return s.join('／')||'資料未登録'}
 function section(title){const s=el('section','pedigree');s.append(el('h2','',title));return s}
